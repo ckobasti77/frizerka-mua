@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f1e8" />
+<title>Elodi — Atelje za kosu i šminku · Beograd</title>
+<meta name="description" content="Elodi — mali, suncem okupani atelje za frizuru i šminku u Beogradu. Mladenačke frizure, balajaž, prirodna i editorijal šminka, samo uz zakazivanje." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/cormorant-garamond@latest/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/jost@latest/index.css" />
+<style>
+  :root{
+    --cream:#f7f1e8;--cream-2:#efe5d6;--paper:#fffaf2;
+    --ink:#2f2a25;--ink-soft:#6f6457;
+    --terra:#b5683f;--terra-soft:#c98a63;--blush:#e7c8b4;--line:#e3d7c5;
+    --shadow:0 30px 60px -30px rgba(80,55,35,.35);
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Jost", system-ui, sans-serif;
+    --safe-t:env(safe-area-inset-top);--safe-b:env(safe-area-inset-bottom);
+    --safe-l:env(safe-area-inset-left);--safe-r:env(safe-area-inset-right);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sans);color:var(--ink);background:var(--cream);
+    line-height:1.6;font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body.loading{overflow:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none;touch-action:manipulation}
+  button{touch-action:manipulation}
+  .wrap{width:min(1180px,92%);margin-inline:auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:.01em}
+  h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+  h3{font-size:1.5rem}
+  em{font-style:italic}
+
+  /* ---------- split-text masks (sa prostorom za kurziv/akcente) ---------- */
+  .w-mask{
+    display:inline-block;overflow:hidden;vertical-align:bottom;
+    /* vertikalno: puna kompenzacija da se razmak redova NE menja;
+       horizontalno: kompenzacija = padding da razmaci reči ostanu prirodni */
+    padding:.3em .12em .25em;
+    margin:-.3em -.12em -.25em;
+  }
+  /* maske po slovima (footer, preloader) — nema razmaka između, pa smemo širi padding */
+  .c-mask{ padding-left:.28em; padding-right:.28em; margin-left:-.28em; margin-right:-.28em; }
+  .w{display:inline-block;will-change:transform}
+
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--terra);font-weight:400;display:inline-flex;align-items:center;gap:.7rem;
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--terra-soft)}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;justify-content:center;
+    font-family:var(--sans);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+    padding:1rem 1.9rem;min-height:48px;border-radius:999px;border:1px solid var(--ink);
+    background:var(--ink);color:var(--paper);cursor:pointer;will-change:transform;
+    transition:background .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .btn:hover{background:var(--terra);border-color:var(--terra);box-shadow:0 14px 30px -14px rgba(181,104,63,.7)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn .arr{transition:transform .35s ease}
+  .btn:hover .arr{transform:translateX(4px)}
+
+  /* PRELOADER */
+  .preloader{
+    position:fixed;inset:0;z-index:200;background:var(--cream);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;
+    padding:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+  }
+  .pre-word{font-family:var(--serif);font-style:italic;font-size:clamp(3rem,14vw,5.5rem);line-height:1.2}
+  .pre-sub{font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:var(--ink-soft);text-align:center}
+
+  /* NAV */
+  header.nav{
+    position:fixed;inset:0 0 auto 0;z-index:60;
+    padding:calc(1.2rem + var(--safe-t)) 0 1.2rem;
+    transition:background .4s ease,box-shadow .4s ease,padding .4s ease;
+  }
+  header.nav.scrolled{background:rgba(247,241,232,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding:.8rem 0}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .logo{display:flex;flex-direction:column;line-height:1}
+  .logo b{font-family:var(--serif);font-size:1.7rem;font-weight:600;font-style:italic;letter-spacing:.02em}
+  .logo span{font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-soft);margin-top:.3rem}
+  .nav-links{display:flex;gap:2.2rem;align-items:center}
+  .nav-links a{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:.3rem 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--terra);transition:width .35s ease}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{display:flex;align-items:center;gap:1.4rem}
+  .nav-cta .btn{padding:.7rem 1.4rem;font-size:.7rem;min-height:42px}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:10px;margin:-10px}
+  .burger span{width:24px;height:1.5px;background:var(--ink);transition:.3s}
+  .burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .mobile-menu{
+    position:fixed;inset:0;z-index:55;background:var(--cream);transform:translateY(-100%);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.4rem;
+    min-height:100dvh;padding:calc(5rem + var(--safe-t)) 6vw calc(3rem + var(--safe-b));
+  }
+  .mobile-menu a{font-family:var(--serif);font-size:clamp(1.8rem,8vw,2.4rem);padding:.4rem 0;min-height:44px;display:flex;align-items:center}
+
+  /* HERO */
+  .hero{padding:calc(8rem + var(--safe-t)) 0 4rem;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center}
+  .hero h1{font-size:clamp(3rem,7vw,5.6rem);margin:1.4rem 0 1.6rem;line-height:1.08}
+  .hero h1 em{color:var(--terra)}
+  .hero p.lead{font-size:1.05rem;color:var(--ink-soft);max-width:30rem;margin-bottom:2.2rem}
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+  .hero-meta{display:flex;gap:2.4rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line)}
+  .hero-meta div b{font-family:var(--serif);font-size:2rem;display:block;color:var(--terra);font-variant-numeric:tabular-nums}
+  .hero-meta div span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+  .hero-visual{position:relative}
+  .arch{border-radius:240px 240px 18px 18px;overflow:hidden;box-shadow:var(--shadow)}
+  .arch-inner{width:100%;height:100%;will-change:transform}
+  .arch img{width:100%;height:100%;object-fit:cover;will-change:transform}
+  .hero-visual .arch{aspect-ratio:4/5}
+  .hero-visual::before{
+    content:"";position:absolute;inset:-18px -18px 30px 30px;border:1px solid var(--terra-soft);
+    border-radius:250px 250px 18px 18px;z-index:-1;
+  }
+  .float-card{
+    position:absolute;left:-30px;bottom:40px;background:var(--paper);
+    padding:1.1rem 1.4rem;border-radius:14px;box-shadow:var(--shadow);display:flex;align-items:center;gap:.9rem;
+  }
+  .float-card .stars{color:var(--terra);letter-spacing:2px;font-size:.9rem}
+  .float-card small{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .float-card strong{font-family:var(--serif);font-size:1.1rem;font-weight:600}
+  .float-badge{
+    position:absolute;right:-12px;top:36px;background:var(--terra);color:var(--paper);
+    width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.4;
+    animation:spin 22s linear infinite;
+  }
+  .float-badge b{font-family:var(--serif);font-size:1.3rem;letter-spacing:0;text-transform:none;font-style:italic;display:block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .scroll-hint{position:absolute;left:4%;bottom:1rem;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+  .sh-line{width:1px;height:56px;background:var(--line);position:relative;overflow:hidden}
+  .sh-dot{position:absolute;left:0;top:-14px;width:1px;height:14px;background:var(--terra)}
+  .sh-txt{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);writing-mode:vertical-rl}
+
+  /* MARQUEE */
+  .marquee{border-block:1px solid var(--line);background:var(--cream-2);padding:1.1rem 0;overflow:hidden;margin-top:3rem;will-change:transform}
+  .marquee-track{display:flex;white-space:nowrap;width:max-content;will-change:transform}
+  .m-group{display:flex;gap:3rem;padding-right:3rem}
+  .m-group span{font-family:var(--serif);font-size:1.5rem;font-style:italic;color:var(--ink-soft);display:inline-flex;align-items:center;gap:3rem}
+  .m-group span::after{content:"✳";color:var(--terra);font-style:normal;font-size:1rem}
+
+  section{padding:6.5rem 0}
+  .sec-head{max-width:46rem;margin-bottom:3.4rem;position:relative}
+  .sec-head p{color:var(--ink-soft);margin-top:1rem;font-size:1.05rem}
+  .sec-head>*:not(.index){position:relative;z-index:1}
+  .index{
+    position:absolute;top:-1.4rem;right:0;z-index:0;
+    font-family:var(--serif);font-style:italic;font-size:clamp(5rem,12vw,9rem);line-height:1;
+    color:transparent;-webkit-text-stroke:1px var(--terra-soft);opacity:.4;pointer-events:none;user-select:none;
+  }
+
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:4.5rem;align-items:center}
+  .about-visual{position:relative}
+  .about-visual .arch{aspect-ratio:4/5}
+  .about-visual .tag{
+    position:absolute;right:-22px;bottom:-22px;background:var(--cream);padding:1.4rem 1.6rem;border-radius:14px;
+    box-shadow:var(--shadow);max-width:220px;
+  }
+  .about-visual .tag p{font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.3}
+  .about-visual .tag small{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);margin-top:.5rem;display:block}
+  .about-text h2{margin:1rem 0 1.4rem;line-height:1.1}
+  .about-text p{color:var(--ink-soft);margin-bottom:1.1rem}
+  .highlights{list-style:none;margin:1.8rem 0;display:grid;gap:.7rem}
+  .highlights li{display:flex;gap:.8rem;align-items:flex-start;font-size:.95rem}
+  .highlights li::before{content:"✦";color:var(--terra);font-size:.9rem;margin-top:.1rem}
+  .signature{font-family:var(--serif);font-style:italic;font-size:2rem;margin-top:1rem}
+
+  .statement{padding:9rem 0;background:var(--cream)}
+  .st-line{font-family:var(--serif);font-size:clamp(2.2rem,6.5vw,5.2rem);line-height:1.18;letter-spacing:.01em}
+  .st-line em{color:var(--terra)}
+  .st-line + .st-line{margin-top:.4rem}
+
+  .services-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .svc-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:2.6rem;transition:transform .4s ease,box-shadow .4s ease}
+  .svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .svc-card .num{font-family:var(--serif);font-style:italic;color:var(--terra-soft);font-size:1.1rem}
+  .svc-card h3{font-size:2rem;margin:.4rem 0 1.4rem;line-height:1.1}
+  .svc-list{list-style:none;display:grid;gap:1.1rem}
+  .svc-list li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:1px dashed var(--line);padding-bottom:1.1rem}
+  .svc-list li:last-child{border-bottom:0;padding-bottom:0}
+  .svc-list .name{font-size:.98rem}
+  .svc-list .name small{display:block;color:var(--ink-soft);font-size:.78rem;margin-top:.2rem}
+  .svc-list .price{font-family:var(--serif);font-size:1.3rem;color:var(--terra);white-space:nowrap}
+  .svc-note{margin-top:2.4rem;text-align:center;color:var(--ink-soft);font-style:italic;font-family:var(--serif);font-size:1.3rem}
+
+  .gallery{background:var(--cream-2);padding-bottom:0}
+  .h-wrap{position:relative;height:84vh;overflow:hidden}
+  .h-track{display:flex;align-items:flex-start;gap:2.5rem;height:100%;padding:4vh 6vw 0;width:max-content;will-change:transform}
+  .h-item{width:min(74vw,520px);height:62vh;flex-shrink:0;display:flex;flex-direction:column;gap:1rem}
+  .h-item:nth-child(even){margin-top:7vh}
+  .h-media{position:relative;flex:1;overflow:hidden;border-radius:18px;box-shadow:var(--shadow)}
+  .h-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+  .h-item figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+  .h-item figcaption b{font-family:var(--serif);font-size:1.5rem;font-weight:500;font-style:italic}
+  .h-item figcaption span{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
+  .h-end{border:1px dashed var(--terra-soft);border-radius:18px;display:grid;place-items:center;background:var(--paper)}
+  .h-end-in{text-align:center;display:grid;gap:1.2rem;justify-items:center;padding:2rem}
+  .h-end-in p{font-family:var(--serif);font-style:italic;font-size:2.2rem;line-height:1.15}
+  .h-progress{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);width:min(300px,60vw);height:2px;background:var(--line)}
+  .h-progress span{display:block;height:100%;background:var(--terra);transform-origin:left;transform:scaleX(0)}
+
+  .testi{background:var(--paper)}
+  .testi-box{max-width:780px;margin-inline:auto;text-align:center;position:relative;min-height:290px}
+  .testi-slide{position:absolute;inset:0;opacity:0;visibility:hidden}
+  .testi-slide.active{opacity:1;visibility:visible}
+  .testi-slide .quote-mark{font-family:var(--serif);font-size:4rem;color:var(--blush);line-height:.5}
+  .testi-slide p{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2rem);font-style:italic;line-height:1.4;margin:1rem 0 1.8rem}
+  .testi-slide .who b{display:block;font-family:var(--serif);font-size:1.2rem;font-style:normal}
+  .testi-slide .who span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra)}
+  .testi-dots{display:flex;justify-content:center;gap:.6rem;margin-top:2.4rem}
+  .testi-dots button{width:11px;height:11px;border-radius:50%;border:0;background:var(--line);cursor:pointer;transition:.3s;padding:0}
+  .testi-dots button.active{background:var(--terra);width:28px;border-radius:999px}
+
+  .book-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:stretch}
+  .book-info{
+    border-radius:22px;overflow:hidden;position:relative;color:var(--paper);
+    padding:3rem;display:flex;flex-direction:column;justify-content:space-between;min-height:520px;
+  }
+  .book-info img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;will-change:transform}
+  .book-info::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(47,42,37,.55),rgba(181,104,63,.78));z-index:1}
+  .book-info>*{position:relative;z-index:2}
+  .book-info h3{font-size:2.2rem;margin:1rem 0;line-height:1.1}
+  .book-info p{opacity:.92;max-width:24rem}
+  .info-list{list-style:none;display:grid;gap:1.2rem;margin-top:2rem}
+  .info-list li{display:flex;gap:1rem;align-items:flex-start}
+  .info-list .ic{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;flex-shrink:0;font-size:.9rem}
+  .info-list small{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+  .info-list strong{font-weight:400;font-size:.98rem;word-break:break-word}
+  .socials{display:flex;gap:1.4rem;margin-top:2rem;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;flex-wrap:wrap}
+  .socials a{border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px;transition:.3s;min-height:32px;display:inline-flex;align-items:center}
+  .socials a:hover{border-color:#fff}
+  form{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:3rem}
+  .field{margin-bottom:1.4rem}
+  .field label{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.5rem}
+  .field input,.field select,.field textarea{
+    width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;
+    padding:.7rem 0;font-family:var(--sans);font-size:1rem;color:var(--ink);transition:border-color .3s;
+    -webkit-appearance:none;appearance:none;border-radius:0;
+  }
+  .field select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23b5683f' d='M6 8 0 0h12z'/></svg>");background-repeat:no-repeat;background-position:right .2rem center;padding-right:1.4rem}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--terra)}
+  .field textarea{resize:vertical;min-height:90px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+  form .btn{width:100%;margin-top:.6rem}
+  .form-success{display:none;text-align:center;padding:3rem 1rem}
+  .form-success.show{display:block;animation:fade .5s ease}
+  .form-success .check{width:64px;height:64px;border-radius:50%;background:var(--blush);color:var(--terra);display:grid;place-items:center;margin:0 auto 1.4rem;font-size:1.6rem}
+  .form-success h3{font-size:1.8rem;margin-bottom:.6rem}
+  .form-success p{color:var(--ink-soft)}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  footer{background:var(--ink);color:#d8cdbc;padding:5rem 0 2rem;overflow:hidden}
+  .foot-word-wrap{overflow:hidden;margin-bottom:3.5rem;padding:.1em 0}
+  .foot-word{
+    font-family:var(--serif);font-style:italic;text-align:center;line-height:1.1;
+    font-size:clamp(4rem,19vw,15rem);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28);
+    will-change:transform;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.1)}
+  footer .logo b{color:var(--paper)}
+  footer .logo span{color:#a89a86}
+  footer p{margin-top:1rem;max-width:24rem;color:#a89a86;font-size:.92rem}
+  footer h4{font-family:var(--sans);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--paper);margin-bottom:1.2rem}
+  footer ul{list-style:none;display:grid;gap:.7rem}
+  footer ul a,footer ul li{font-size:.92rem;color:#bdb09c;transition:.3s}
+  footer ul a{min-height:32px;display:inline-flex;align-items:center}
+  footer ul a:hover{color:var(--paper)}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.8rem;padding-bottom:var(--safe-b);font-size:.78rem;color:#8d8170}
+
+  @media(max-width:920px){
+    .nav-links,.nav-cta .btn{display:none}
+    .burger{display:flex}
+    .hero-grid,.about-grid,.services-grid,.book-grid{grid-template-columns:1fr;gap:3rem}
+    .hero{padding:calc(7rem + var(--safe-t)) 0 3rem}
+    .hero-visual{max-width:440px;margin-inline:auto}
+    .about-visual{max-width:420px;margin-inline:auto}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:2rem}
+    section{padding:5rem 0}
+    .scroll-hint{display:none}
+    .gallery{padding-bottom:4rem}
+    .h-wrap{height:auto;overflow:visible}
+    .h-track{flex-direction:column;width:100%;height:auto;padding:0 5vw;gap:1.8rem}
+    .h-item{width:100%;height:auto}
+    .h-item:nth-child(even){margin-top:0}
+    .h-media{aspect-ratio:4/5;flex:none}
+    .h-end{min-height:340px}
+    .h-progress{display:none}
+  }
+  @media(max-width:560px){
+    .wrap{width:min(1180px,90%)}
+    .hero h1{font-size:clamp(2.4rem,11vw,3.4rem);margin:1.1rem 0 1.3rem}
+    .hero p.lead{font-size:1rem}
+    .hero-actions .btn{flex:1 1 auto}
+    .hero-meta{flex-wrap:wrap;gap:1.4rem 2.2rem;margin-top:2.2rem;padding-top:1.6rem}
+    .hero-meta div b{font-size:1.7rem}
+    .hero-visual{max-width:360px}
+    .hero-visual::before{inset:-10px -10px 18px 18px}
+    .float-card{left:0;bottom:14px;padding:.9rem 1.1rem}
+    .float-card strong{font-size:1rem}
+    .float-badge{width:84px;height:84px;right:0;top:14px;font-size:.52rem}
+    .float-badge b{font-size:1.05rem}
+    .row2{grid-template-columns:1fr;gap:0}
+    .foot-grid{grid-template-columns:1fr;gap:2rem}
+    form,.book-info{padding:1.8rem}
+    .book-info{min-height:auto;gap:2rem}
+    .testi-box{min-height:420px}
+    .index{opacity:.22;top:-.6rem}
+    .sec-head{margin-bottom:2.4rem}
+    .svc-card{padding:1.8rem}
+    .svc-card h3{font-size:1.7rem}
+    .svc-list .price{font-size:1.15rem}
+    .about-visual .tag{right:0;bottom:-18px;max-width:200px;padding:1.1rem 1.2rem}
+    .statement{padding:5rem 0}
+    .h-track{padding:0 4vw;gap:1.4rem}
+    .h-media{aspect-ratio:3/4}
+    .h-item figcaption b{font-size:1.3rem}
+    .m-group span{font-size:1.2rem;gap:2rem}
+    .m-group{gap:2rem;padding-right:2rem}
+  }
+  @media(max-width:380px){
+    .hero h1{font-size:2.2rem}
+    .float-card{position:static;margin-top:1rem;box-shadow:none;border:1px solid var(--line)}
+    .float-badge{display:none}
+    .hero-visual::before{display:none}
+  }
+  @media (hover:none){ .svc-card:hover{transform:none;box-shadow:none} }
+</style>
+</head>
+<body class="loading">
+
+<div class="preloader" id="preloader">
+  <div class="pre-word" id="preWord">Elodi</div>
+  <div class="pre-sub">kosa · šminka · atelje</div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo" aria-label="Elodi — početna"><b>Elodi</b><span>Kosa · Šminka</span></a>
+    <nav class="nav-links" aria-label="Glavna navigacija">
+      <a href="#about">O meni</a>
+      <a href="#services">Usluge</a>
+      <a href="#gallery">Galerija</a>
+      <a href="#testimonials">Utisci</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#book" class="btn">Rezerviši termin</a>
+      <button class="burger" id="burger" aria-label="Otvori meni" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="#about">O meni</a>
+  <a href="#services">Usluge</a>
+  <a href="#gallery">Galerija</a>
+  <a href="#testimonials">Utisci</a>
+  <a href="#book">Rezerviši termin</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">Atelje za kosu i šminku · od 2015.</span>
+      <h1 id="heroTitle">Lepota koja se oseća kao <em>kod kuće.</em></h1>
+      <p class="lead">Tihi, suncem okupani studio za frizuru i šminku — gde je svaki termin spor, ličan i topao kao zagrljaj.</p>
+      <div class="hero-actions">
+        <a href="#book" class="btn">Rezerviši svoje mesto <span class="arr">→</span></a>
+        <a href="#services" class="btn ghost">Istraži usluge</a>
+      </div>
+      <div class="hero-meta">
+        <div><b class="stat" data-count="10" data-suffix="+">0</b><span>Godina iskustva</span></div>
+        <div><b class="stat" data-count="800" data-suffix="+">0</b><span>Zadovoljnih klijentkinja</span></div>
+        <div><b class="stat" data-count="5" data-decimals="1">0</b><span>Prosečna ocena</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="arch">
+        <div class="arch-inner">
+          <img src="https://image.qwenlm.ai/public_source/df9355ff-b19a-42d9-9c4c-378a4a9c0267/11aebf2c9-1b88-48ec-9867-5def38f7cc5f.png" alt="Frizerka stilizuje kosu klijentkinje u toplom studiju" fetchpriority="high" decoding="async" />
+        </div>
+      </div>
+      <div class="float-card">
+        <div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <small>200+ recenzija</small>
+        </div>
+        <strong>Omiljena kod mladenki</strong>
+      </div>
+      <div class="float-badge" aria-label="Sezona venčanja otvorena"><span>Sezona<b>venčanja</b>otvorena</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span class="sh-line"><span class="sh-dot"></span></span><span class="sh-txt">skroluj</span></div>
+</section>
+
+<div class="marquee" id="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="m-group">
+      <span>Mladenačke frizure</span><span>Editorijal boje</span><span>Soft glam</span><span>Balajaž</span><span>Romantične punđe</span><span>Trepavice i obrve</span><span>Šminka koja neguje</span>
+    </div>
+    <div class="m-group">
+      <span>Mladenačke frizure</span><span>Editorijal boje</span><span>Soft glam</span><span>Balajaž</span><span>Romantične punđe</span><span>Trepavice i obrve</span><span>Šminka koja neguje</span>
+    </div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual">
+      <div class="arch">
+        <div class="arch-inner">
+          <img src="https://image.qwenlm.ai/public_source/df9355ff-b19a-42d9-9c4c-378a4a9c0267/19f8571f0-7bd6-4d51-a49e-488739e3fcb8.png" alt="Elodi, frizerka i šminkerka" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div class="tag">
+        <p>„Kod mene nema žurbe ujutru.”</p>
+        <small>— Elodi</small>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">O ateljeu</span>
+      <h2 class="split">Zdravo, ja sam Elodi.</h2>
+      <p data-reveal>Već više od decenije bavim se kosom i šminkom na spor način — jedna klijentkinja po termin, uz šolju čaja i bez žurbe. Moj studio je namerno mali, da bi svaka poseta bila opuštena, intimna i potpuno vaša.</p>
+      <p data-reveal>Verujem da je najbolji izgled onaj koji i dalje deluje kao <em>vi</em> — samo meko osvetljen iznutra. Bilo da je venčanje, snimanje ili običan utorak kada želite da se osećate malo više svojom — tu sam za vas.</p>
+      <ul class="highlights">
+        <li>Sertifikati za mladenačku, editorijal i korektivnu šminku</li>
+        <li>Čista, koži prijateljska kozmetika bez testiranja na životinjama</li>
+        <li>Dolazak na lokaciju za venčanja i svečanosti</li>
+      </ul>
+      <div class="signature" data-reveal>Elodi L.</div>
+    </div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <p class="st-line">Meka kosa. Topla svetlost.</p>
+    <p class="st-line">Lepota koja <em>diše</em> —</p>
+    <p class="st-line">pravljena polako, nošena <em>bez napora.</em></p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="index">01</span>
+      <span class="eyebrow">Meni usluga</span>
+      <h2 class="split">Usluge koje neguju.</h2>
+      <p data-reveal>Svaka sesija počinje tihom konsultacijom. Konačnu cenu dogovaramo zajedno — bez iznenađenja, samo dobri dani za vašu kosu.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <span class="num">01 — Kosa</span>
+        <h3>Frizerski studio</h3>
+        <ul class="svc-list">
+          <li><span class="name">Šišanje i stilizovanje po meri<small>Konsultacija, šišanje, pranje i završnica</small></span><span class="price">6.500 din.</span></li>
+          <li><span class="name">Boja i balajaž<small>Ručno slikani, prirodni tonovi</small></span><span class="price">od 12.000 din.</span></li>
+          <li><span class="name">Mladenačka i svečana punđa<small>Uključena i proba</small></span><span class="price">od 10.000 din.</span></li>
+          <li><span class="name">Feniranje i meki talasi<small>Reset od 45 minuta</small></span><span class="price">4.500 din.</span></li>
+        </ul>
+      </div>
+      <div class="svc-card">
+        <span class="num">02 — Šminka</span>
+        <h3>Šminkerski atelje</h3>
+        <ul class="svc-list">
+          <li><span class="name">Šminka za prirodni sjaj<small>Prvo koža, svakodnevni blistavi izgled</small></span><span class="price">6.000 din.</span></li>
+          <li><span class="name">Večernja i editorijal glam<small>Izražene oči, dugotrajan izgled</small></span><span class="price">8.000 din.</span></li>
+          <li><span class="name">Mladenačka šminka<small>Uz probu i set za popravke</small></span><span class="price">od 11.000 din.</span></li>
+          <li><span class="name">Lifting trepavica i farbanje obrva<small>Tihi sjaj bez održavanja</small></span><span class="price">3.500 din.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="svc-note" data-reveal>Dostupni su mladenački i grupni paketi — osmislimo vaš zajedno. ✳</p>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap sec-head">
+    <span class="index">02</span>
+    <span class="eyebrow">Nedavni radovi</span>
+    <h2 class="split">Zavirite u atelje.</h2>
+    <p data-reveal>Meke punđe, suncem poljubljena boja i šminka koja na fotografiji izgleda kao uspomena. Skrolujte — zid se pomera sa vama.</p>
+  </div>
+  <div class="h-wrap" id="hWrap">
+    <div class="h-track" id="hTrack">
+      <figure class="h-item">
+        <div class="h-media"><img src="https://image.qwenlm.ai/public_source/df9355ff-b19a-42d9-9c4c-378a4a9c0267/160dc95fc-40c3-4f0a-b4d8-a585dcb958e5.png" alt="Mladenačka niska punđa sa cvećem" loading="lazy" decoding="async"></div>
+        <figcaption><b>Mladenka iz vrta</b><span>Mladenačka · Punđa</span></figcaption>
+      </figure>
+      <figure class="h-item">
+        <div class="h-media"><img src="https://image.qwenlm.ai/public_source/df9355ff-b19a-42d9-9c4c-378a4a9c0267/1f4bb96c2-3376-4b11-9491-e7f2e7fb611b.png" alt="Soft glam šminka u terakota tonovima" loading="lazy" decoding="async"></div>
+        <figcaption><b>Topli čas</b><span>Editorijal · Glam</span></figcaption>
+      </figure>
+      <figure class="h-item">
+        <div class="h-media"><img src="https://image.qwenlm.ai/public_source/df9355ff-b19a-42d9-9c4c-378a4a9c0267/15142a510-6169-4445-b484-bb430d26bb05.png" alt="Nanošenje rumenila izbliza" loading="lazy" decoding="async"></div>
+        <figcaption><b>Meko rumenilo</b><span>Šminka · Koža</span></figcaption>
+      </figure>
+      <figure class="h-item">
+        <div class="h-media"><img src="https://image.qwenlm.ai/public_source/df9355ff-b19a-42d9-9c4c-378a4a9c0267/1a62a9696-5119-400e-a75b-0b5e34c522ff.png" alt="Dugi meki sjajni talasi" loading="lazy" decoding="async"></div>
+        <figcaption><b>Zlatni talasi</b><span>Kosa · Feniranje</span></figcaption>
+      </figure>
+      <figure class="h-item">
+        <div class="h-media"><img src="https://image.qwenlm.ai/public_source/df9355ff-b19a-42d9-9c4c-378a4a9c0267/1168b943b-a435-4658-8c08-a867604e8804.png" alt="Topli kutak studija" loading="lazy" decoding="async"></div>
+        <figcaption><b>Naš kutak</b><span>Studio</span></figcaption>
+      </figure>
+      <figure class="h-item">
+        <div class="h-media"><img src="https://image.qwenlm.ai/public_source/df9355ff-b19a-42d9-9c4c-378a4a9c0267/1001ca338-2cdb-4044-a98c-8aee1f69622d.png" alt="Frizerka završava frizuru klijentkinje" loading="lazy" decoding="async"></div>
+        <figcaption><b>Prvi pogled</b><span>Kosa · Stilizovanje</span></figcaption>
+      </figure>
+      <div class="h-item h-end">
+        <div class="h-end-in">
+          <span class="eyebrow">Sledeće poglavlje</span>
+          <p>Vaš red<br>na stolici.</p>
+          <a href="#book" class="btn">Rezerviši termin <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="h-progress"><span></span></div>
+  </div>
+</section>
+
+<section class="testi" id="testimonials">
+  <div class="wrap">
+    <div class="sec-head" style="text-align:center;margin-inline:auto">
+      <span class="eyebrow" style="justify-content:center">Utisci klijenata</span>
+      <h2 class="split">Lepe reči sa stolice.</h2>
+    </div>
+    <div class="testi-box" id="testiBox">
+      <div class="testi-slide active">
+        <div class="quote-mark">„</div>
+        <p>Elodi je jutro mog venčanja učinila najmirnijim i najlepšim satom mog života. Izgledala sam kao ja — samo blistavo.</p>
+        <div class="who"><b>Kamila R.</b><span>Mladenka · proleće 2026.</span></div>
+      </div>
+      <div class="testi-slide">
+        <div class="quote-mark">„</div>
+        <p>Nikada nisam izašla iz salona sa osećajem da sam toliko viđena. Studio miriše na sveće, čaj je uvek topao, a kosa mi nikada nije bila zdravija.</p>
+        <div class="who"><b>Naomi T.</b><span>Stalna klijentkinja</span></div>
+      </div>
+      <div class="testi-slide">
+        <div class="quote-mark">„</div>
+        <p>Angažovala sam je za editorijal snimanje i ceo tim je bio opsednut. Bez napora, topla i neverovatno talentovana.</p>
+        <div class="who"><b>Lea M.</b><span>Fotografkinja</span></div>
+      </div>
+    </div>
+    <div class="testi-dots" id="testiDots"></div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="index">03</span>
+      <span class="eyebrow">Rezervišite momenat</span>
+      <h2 class="split">Zakažimo vašu posetu.</h2>
+      <p data-reveal>Ispričajte mi malo o tome šta zamišljate. Lično odgovaram na svaku poruku, obično u roku od 24 časa.</p>
+    </div>
+    <div class="book-grid">
+      <div class="book-info" data-reveal>
+        <img src="https://image.qwenlm.ai/public_source/df9355ff-b19a-42d9-9c4c-378a4a9c0267/1168b943b-a435-4658-8c08-a867604e8804.png" alt="Topao enterijer studija" loading="lazy" decoding="async" />
+        <div>
+          <span class="eyebrow" style="color:#f3d9c6">Posetite studio</span>
+          <h3>Topli mali kutak, samo za vas.</h3>
+          <p>Radimo isključivo uz zakazivanje, da prostor ostane tih i opušten.</p>
+        </div>
+        <ul class="info-list">
+          <li><span class="ic">✦</span><div><small>Adresa</small><strong>Kralja Petra 14, Atelje 2 · Beograd</strong></div></li>
+          <li><span class="ic">✉</span><div><small>Imejl</small><strong>zdravo@elodistudio.rs</strong></div></li>
+          <li><span class="ic">☎</span><div><small>Telefon</small><strong>+381 63 123 45 67</strong></div></li>
+          <li><span class="ic">◷</span><div><small>Radno vreme</small><strong>Uto – Sub · 9 – 18h</strong></div></li>
+        </ul>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="Pinterest">Pinterest</a><a href="#" aria-label="TikTok">TikTok</a>
+        </div>
+      </div>
+
+      <form id="bookForm" novalidate>
+        <div class="row2">
+          <div class="field"><label for="fname">Ime</label><input id="fname" type="text" name="fname" required placeholder="Kamila" autocomplete="given-name" /></div>
+          <div class="field"><label for="lname">Prezime</label><input id="lname" type="text" name="lname" required placeholder="Petrović" autocomplete="family-name" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="email">Imejl</label><input id="email" type="email" name="email" required placeholder="vi@imejl.rs" autocomplete="email" inputmode="email" /></div>
+          <div class="field"><label for="phone">Telefon</label><input id="phone" type="tel" name="phone" placeholder="+381 ..." autocomplete="tel" inputmode="tel" /></div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="service">Usluga</label>
+            <select id="service" name="service" required>
+              <option value="">Izaberite…</option>
+              <option>Kosa — šišanje i stilizovanje</option>
+              <option>Kosa — boja i balajaž</option>
+              <option>Kosa — mladenačka/svečana punđa</option>
+              <option>Šminka — prirodni sjaj</option>
+              <option>Šminka — večernja/editorijal</option>
+              <option>Šminka — mladenačka</option>
+              <option>Mladenački paket (kosa + šminka)</option>
+              <option>Još nisam sigurna — da popričamo</option>
+            </select>
+          </div>
+          <div class="field"><label for="date">Željeni datum</label><input id="date" type="date" name="date" /></div>
+        </div>
+        <div class="field"><label for="msg">Nešto o vašem danu</label><textarea id="msg" name="msg" placeholder="Opišite mi priliku, atmosferu, sve što vam je na umu…"></textarea></div>
+        <button type="submit" class="btn">Pošalji zahtev <span class="arr">→</span></button>
+      </form>
+      <div class="form-success" id="formSuccess" role="status">
+        <div class="check" aria-hidden="true">✓</div>
+        <h3>Hvala vam!</h3>
+        <p>Vaš zahtev je krenuo put studija. Javljam vam se u roku od 24 časa da pronađemo savršen termin za vas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-word-wrap"><div class="foot-word" id="footWord">Elodi</div></div>
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><b>Elodi</b><span>Atelje za kosu i šminku</span></a>
+        <p>Mali, suncem okupani studio za stilizovanje kose i šminkanje. Rađeno polako, s ljubavlju, jedna klijentkinja po termin.</p>
+      </div>
+      <div>
+        <h4>Istražite</h4>
+        <ul>
+          <li><a href="#about">O meni</a></li>
+          <li><a href="#services">Usluge</a></li>
+          <li><a href="#gallery">Galerija</a></li>
+          <li><a href="#testimonials">Utisci</a></li>
+          <li><a href="#book">Rezerviši termin</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Radno vreme</h4>
+        <ul>
+          <li>Utorak – petak · 9 – 18h</li>
+          <li>Subota · 9 – 16h</li>
+          <li>Nedelja – ponedeljak · zatvoreno</li>
+          <li style="margin-top:.6rem">Kralja Petra 14, Beograd</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Atelje Elodi. Rađeno s ljubavlju.</span>
+      <span>Privatnost · Uslovi · Uz ☕ i sveće</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true });
+
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isTouch = window.matchMedia('(hover: none)').matches;
+
+/* ---------- text splitters ---------- */
+const wordCache = new WeakMap();
+function splitWords(el){
+  if (wordCache.has(el)) return wordCache.get(el);
+  const process = (node) => {
+    if (node.nodeType === 3){
+      const frag = document.createDocumentFragment(); const out = [];
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+        const mask = document.createElement('span'); mask.className = 'w-mask';
+        const w = document.createElement('span'); w.className = 'w'; w.textContent = part;
+        mask.appendChild(w); frag.appendChild(mask); out.push(w);
+      });
+      node.parentNode.replaceChild(frag, node); return out;
+    }
+    if (node.nodeType === 1){
+      let out = []; Array.from(node.childNodes).forEach(c => { out = out.concat(process(c)); }); return out;
+    }
+    return [];
+  };
+  const r = process(el); wordCache.set(el, r); return r;
+}
+function splitLetters(el){
+  const chars = []; const text = el.textContent; el.textContent = '';
+  [...text].forEach(ch => {
+    const mask = document.createElement('span'); mask.className = 'w-mask c-mask';
+    const s = document.createElement('span'); s.className = 'w'; s.textContent = ch;
+    mask.appendChild(s); el.appendChild(mask); chars.push(s);
+  });
+  return chars;
+}
+
+/* ---------- shared UI ---------- */
+const navEl = document.getElementById('nav');
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+let menuOpen = false;
+function setMenu(open){
+  menuOpen = open;
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  mobileMenu.setAttribute('aria-hidden', !open);
+  document.body.style.overflow = open ? 'hidden' : '';
+  if (reduced){ mobileMenu.style.transform = open ? 'translateY(0)' : 'translateY(-100%)'; return; }
+  if (open){
+    gsap.fromTo(mobileMenu, {yPercent:-100}, {yPercent:0, duration:.6, ease:'power4.out'});
+    gsap.fromTo(mobileMenu.querySelectorAll('a'), {y:30, opacity:0}, {y:0, opacity:1, stagger:.06, delay:.15, duration:.5, ease:'power3.out'});
+  } else {
+    gsap.to(mobileMenu, {yPercent:-100, duration:.45, ease:'power4.in'});
+  }
+}
+burger.addEventListener('click', () => setMenu(!menuOpen));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+/* testimonials */
+const slides = document.querySelectorAll('.testi-slide');
+const dotsWrap = document.getElementById('testiDots');
+let currentSlide = 0, autoTimer = null;
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.setAttribute('aria-label', 'Prikaži utisak ' + (i+1));
+  if (i === 0) d.classList.add('active');
+  d.addEventListener('click', () => goToSlide(i));
+  dotsWrap.appendChild(d);
+});
+const dots = dotsWrap.querySelectorAll('button');
+function goToSlide(i){
+  i = (i + slides.length) % slides.length;
+  if (i === currentSlide) return;
+  const cur = slides[currentSlide], nxt = slides[i]; currentSlide = i;
+  dots.forEach((d, di) => d.classList.toggle('active', di === i));
+  if (reduced){ cur.classList.remove('active'); nxt.classList.add('active'); return; }
+  gsap.timeline()
+    .to(cur, {autoAlpha:0, y:-26, duration:.45, ease:'power3.in', onComplete:() => cur.classList.remove('active')})
+    .fromTo(nxt, {autoAlpha:0, y:36}, {autoAlpha:1, y:0, duration:.7, ease:'power3.out', onStart:() => nxt.classList.add('active')}, '-=0.15');
+}
+function resetAuto(){ clearInterval(autoTimer); if (!reduced) autoTimer = setInterval(() => goToSlide(currentSlide + 1), 6000); }
+resetAuto();
+const testiBox = document.getElementById('testiBox');
+testiBox.addEventListener('mouseenter', () => clearInterval(autoTimer));
+testiBox.addEventListener('mouseleave', resetAuto);
+
+/* form */
+const bookForm = document.getElementById('bookForm');
+const formSuccess = document.getElementById('formSuccess');
+bookForm.addEventListener('submit', ev => {
+  ev.preventDefault();
+  if (!bookForm.checkValidity()){ bookForm.reportValidity(); return; }
+  bookForm.style.display = 'none';
+  formSuccess.classList.add('show');
+  ScrollTrigger.refresh();
+});
+
+/* ---------- pre-split everything ONCE ---------- */
+const preLetters = splitLetters(document.getElementById('preWord'));
+const heroWords  = splitWords(document.getElementById('heroTitle'));
+const splitHeads = Array.from(document.querySelectorAll('.split')).map(el => ({ el, words: splitWords(el) }));
+const stLines    = Array.from(document.querySelectorAll('.st-line')).map(el => ({ el, words: splitWords(el) }));
+const footLetters = splitLetters(document.getElementById('footWord'));
+
+if (reduced){
+  document.getElementById('preloader').style.display = 'none';
+  document.body.classList.remove('loading');
+} else {
+  runIntro();
+  buildScenes();
+}
+
+function animateCounters(){
+  document.querySelectorAll('.stat').forEach(el => {
+    const target = parseFloat(el.dataset.count);
+    const dec = parseInt(el.dataset.decimals || '0', 10);
+    const suf = el.dataset.suffix || '';
+    const o = { v: 0 };
+    gsap.to(o, { v: target, duration: 2, ease: 'power2.out', onUpdate: () => { el.textContent = o.v.toFixed(dec) + suf; } });
+  });
+}
+
+function runIntro(){
+  const fast = window.matchMedia('(max-width:560px)').matches;
+  const m = gsap.timeline({ delay: .15 });
+  m.from(preLetters, {yPercent:140, opacity:0, stagger: fast?.04:.06, duration:.8, ease:'power4.out'})
+   .from('.pre-sub', {opacity:0, y:12, duration:.45, ease:'power3.out'}, '-=0.4')
+   .to(preLetters, {yPercent:-140, opacity:0, stagger:.025, duration:.45, ease:'power3.in'}, '+=' + (fast?.2:.35))
+   .to('.pre-sub', {opacity:0, duration:.25}, '<')
+   .to('#preloader', {yPercent:-100, duration:.8, ease:'power4.inOut'}, '-=0.2')
+   .set('#preloader', {display:'none'})
+   .call(() => document.body.classList.remove('loading'), null, '-=0.6')
+   .from('.hero .eyebrow', {opacity:0, y:24, duration:.6, ease:'power3.out'}, '-=0.45')
+   .from(heroWords, {yPercent:140, duration:1, ease:'power4.out', stagger:.06}, '-=0.4')
+   .from('.hero .lead', {opacity:0, y:30, duration:.7, ease:'power3.out'}, '-=0.6')
+   .from('.hero-actions > *', {opacity:0, y:30, stagger:.1, duration:.6, ease:'power3.out'}, '-=0.5')
+   .from('.hero-meta > div', {opacity:0, y:26, stagger:.08, duration:.6, ease:'power3.out'}, '-=0.4')
+   .fromTo('.hero .arch-inner', {yPercent:105}, {yPercent:0, duration:1.2, ease:'power4.inOut'}, '-=0.9')
+   .fromTo('.hero .arch img', {scale:1.6}, {scale:1.18, duration:1.6, ease:'power4.out'}, '<')
+   .from('.float-card', {opacity:0, y:40, scale:.9, duration:.7, ease:'back.out(1.7)'}, '-=0.7')
+   .from('.float-badge', {opacity:0, scale:0, rotation:-90, duration:.7, ease:'back.out(1.7)'}, '-=0.55')
+   .from('.scroll-hint', {opacity:0, duration:.5}, '-=0.3')
+   .call(animateCounters, null, '-=1');
+
+  gsap.to('.sh-dot', {y:70, duration:1.4, ease:'power2.inOut', repeat:-1, yoyo:true});
+}
+
+function buildScenes(){
+  const mm = gsap.matchMedia();
+  mm.add({
+    desktop: '(min-width: 921px)',
+    mobile:  '(max-width: 920px)',
+    fine:    '(pointer: fine) and (hover: hover)'
+  }, (ctx) => {
+    const { desktop, mobile, fine } = ctx.conditions;
+
+    if (desktop){
+      gsap.to('.hero-text', {yPercent:-14, opacity:.15, ease:'none',
+        scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+      gsap.to('.hero-visual', {yPercent:12, ease:'none',
+        scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+      gsap.to('.float-card', {y:-60, ease:'none',
+        scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+      gsap.to('.float-badge', {y:90, ease:'none',
+        scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+    }
+    gsap.fromTo('.hero .arch img', {yPercent:-5}, {yPercent: desktop?6:3, ease:'none',
+      scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+
+    gsap.to('#marqueeTrack', {xPercent:-50, ease:'none', duration: mobile?18:24, repeat:-1});
+    if (fine){
+      ScrollTrigger.create({
+        start:0, end:'max',
+        onUpdate: self => {
+          const v = self.getVelocity();
+          gsap.to('#marquee', {skewX: gsap.utils.clamp(-9, 9, v / 260), duration:.4, overwrite:'auto'});
+        }
+      });
+    }
+
+    splitHeads.forEach(({el, words}) => {
+      gsap.from(words, {yPercent:140, duration: mobile?.8:1, ease:'power4.out', stagger:.04,
+        scrollTrigger:{trigger:el, start:'top 88%'}});
+    });
+
+    gsap.utils.toArray('[data-reveal]').forEach(el => {
+      gsap.from(el, {y: mobile?36:54, autoAlpha:0, duration: mobile?.8:1.1, ease:'power4.out',
+        scrollTrigger:{trigger:el, start:'top 88%'}});
+    });
+
+    gsap.fromTo('.about .arch img', {yPercent:-9, scale:1.2}, {yPercent:9, scale:1.2, ease:'none',
+      scrollTrigger:{trigger:'.about-visual', start:'top bottom', end:'bottom top', scrub:true}});
+    gsap.from('.about .tag', {opacity:0, y:50, rotation:-4, duration:.9, ease:'back.out(1.6)',
+      scrollTrigger:{trigger:'.about-visual', start:'top 75%'}});
+    gsap.from('.highlights li', {x:-36, autoAlpha:0, stagger:.1, duration:.7, ease:'power3.out',
+      scrollTrigger:{trigger:'.highlights', start:'top 88%'}});
+
+    stLines.forEach(({el, words}) => {
+      gsap.fromTo(words, {opacity:.12, yPercent:14}, {opacity:1, yPercent:0, stagger:.08, ease:'none',
+        scrollTrigger:{trigger:el, start:'top 85%', end:'bottom 45%', scrub:true}});
+    });
+
+    gsap.utils.toArray('.svc-card').forEach((card, i) => {
+      gsap.from(card, {y: mobile?60:90, autoAlpha:0, duration: mobile?.8:1.1, ease:'power4.out', delay:i*.06,
+        scrollTrigger:{trigger:card, start:'top 88%'}});
+      gsap.from(card.querySelectorAll('.svc-list li'), {x:-40, autoAlpha:0, stagger:.08, duration:.7, ease:'power3.out',
+        scrollTrigger:{trigger:card, start:'top 80%'}});
+    });
+
+    gsap.utils.toArray('.index').forEach(el => {
+      gsap.fromTo(el, {yPercent: desktop?30:15}, {yPercent: desktop?-40:-20, ease:'none',
+        scrollTrigger:{trigger:el.parentElement, start:'top bottom', end:'bottom top', scrub:true}});
+    });
+
+    const hTrack = document.getElementById('hTrack');
+    const hImgs  = hTrack.querySelectorAll('.h-media img');
+    if (desktop){
+      const hScroll = () => Math.max(0, hTrack.scrollWidth - window.innerWidth);
+      gsap.to(hTrack, {
+        x: () => -hScroll(), ease:'none',
+        scrollTrigger:{trigger:'#hWrap', start:'top top', end:() => '+=' + hScroll(),
+          pin:true, scrub:1, anticipatePin:1, invalidateOnRefresh:true}
+      });
+      hImgs.forEach(img => {
+        gsap.fromTo(img, {xPercent:-7, scale:1.22}, {xPercent:7, scale:1.22, ease:'none',
+          scrollTrigger:{trigger:'#hWrap', start:'top top', end:() => '+=' + hScroll(), scrub:true, invalidateOnRefresh:true}});
+      });
+      gsap.from('.h-item', {opacity:0, y:70, stagger:.08, duration:.9, ease:'power4.out',
+        scrollTrigger:{trigger:'#hWrap', start:'top 82%'}});
+      gsap.to('.h-progress span', {scaleX:1, ease:'none',
+        scrollTrigger:{trigger:'#hWrap', start:'top top', end:() => '+=' + hScroll(), scrub:true, invalidateOnRefresh:true}});
+    } else {
+      gsap.utils.toArray('.h-item').forEach(item => {
+        gsap.from(item, {y:48, autoAlpha:0, duration:.8, ease:'power3.out',
+          scrollTrigger:{trigger:item, start:'top 90%'}});
+        const img = item.querySelector('.h-media img');
+        if (img) gsap.fromTo(img, {yPercent:-8, scale:1.15}, {yPercent:8, scale:1.15, ease:'none',
+          scrollTrigger:{trigger:item, start:'top bottom', end:'bottom top', scrub:true}});
+      });
+    }
+
+    gsap.fromTo('.book-info img', {yPercent:-10, scale:1.25}, {yPercent:10, scale:1.25, ease:'none',
+      scrollTrigger:{trigger:'.book-info', start:'top bottom', end:'bottom top', scrub:true}});
+    gsap.from('.info-list li', {x:-36, autoAlpha:0, stagger:.09, duration:.7, ease:'power3.out',
+      scrollTrigger:{trigger:'.info-list', start:'top 88%'}});
+    gsap.from('#bookForm .field, #bookForm .btn', {y:36, autoAlpha:0, stagger:.06, duration:.7, ease:'power3.out',
+      scrollTrigger:{trigger:'#bookForm', start:'top 85%'}});
+
+    gsap.from(footLetters, {yPercent:140, stagger:.04, duration:1, ease:'power4.out',
+      scrollTrigger:{trigger:'footer', start:'top 85%'}});
+    gsap.fromTo('#footWord', {yPercent: desktop?18:10}, {yPercent: desktop?-8:-4, ease:'none',
+      scrollTrigger:{trigger:'footer', start:'top bottom', end:'bottom top', scrub:true}});
+    gsap.from('.foot-grid > div', {y:50, autoAlpha:0, stagger:.1, duration:.8, ease:'power3.out',
+      scrollTrigger:{trigger:'.foot-grid', start:'top 90%'}});
+
+    ScrollTrigger.create({
+      start:0, end:'max',
+      onUpdate: self => {
+        navEl.classList.toggle('scrolled', self.scroll() > 40);
+        if (menuOpen) return;
+        if (self.scroll() > 160 && self.direction === 1){
+          gsap.to(navEl, {yPercent:-110, duration:.4, ease:'power3.out', overwrite:true});
+        } else if (self.direction === -1){
+          gsap.to(navEl, {yPercent:0, duration:.4, ease:'power3.out', overwrite:true});
+        }
+      }
+    });
+
+    if (fine && !isTouch){
+      document.querySelectorAll('.btn').forEach(b => {
+        const move = e => {
+          const r = b.getBoundingClientRect();
+          gsap.to(b, {x:(e.clientX - r.left - r.width/2)*.28, y:(e.clientY - r.top - r.height/2)*.4, duration:.3, overwrite:'auto'});
+        };
+        const leave = () => gsap.to(b, {x:0, y:0, duration:.6, ease:'elastic.out(1,0.4)', overwrite:'auto'});
+        b.addEventListener('mousemove', move);
+        b.addEventListener('mouseleave', leave);
+      });
+    }
+
+    return () => {};
+  });
+
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+  let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => ScrollTrigger.refresh(), 200); });
+  window.addEventListener('orientationchange', () => setTimeout(() => ScrollTrigger.refresh(), 300));
+}
+</script>
+</body>
+</html>
